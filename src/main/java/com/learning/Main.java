@@ -10,17 +10,20 @@ public class Main {
 	public static void main(String[] args) {
 		// TODO Auto-generated method stub
  
-		ApplicationContext ioc = new ClassPathXmlApplicationContext("application-context.xml");
+		ApplicationContext ioc = new ClassPathXmlApplicationContext("inner-bean.xml");
 		
 		System.out.println("<<<<<<<<<<<<<<<<<<<<<>>>>>>>>>>>>>>>>>>>>>>>");
 		
-		Employee bean =ioc.getBean("emp2",Employee.class);
+		Employee bean =ioc.getBean("emp1",Employee.class);
 				System.out.println(bean);
 				
-//    	 Employee bean2 =ioc.getBean("emp2",Employee.class);
+//   	 Employee bean2 =ioc.getBean("emp1",Employee.class);
 //	       	System.out.println(bean2);
 //		
-		
+//	        
+//	       	Employee bean3 =ioc.getBean("emp1",Employee.class);
+//	       	System.out.println(bean3);
+//		
 	}
 
 }
