@@ -1,6 +1,7 @@
 package com.learning.model;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
 
 import lombok.AllArgsConstructor;
@@ -18,8 +19,9 @@ public class Employee {
 	private String name = "Harsh",gender ="male";
 	private int salary = 44564;
 	
-	
-	private Address add;
+	@Autowired
+	@Qualifier(value ="ad2")
+	private AddInterface add;
 	
 	public Employee()
 	{
@@ -31,18 +33,13 @@ public class Employee {
 		System.out.println("Employee.setName()");
 	}
 
-	@Autowired
-	public void seAddress(Address add) {
+	
+	public void setAdd(AddInterface add) {
 		this.add = add;
 		System.out.println("Employee.setAddress()");
 	}
 
-	public Employee(int id, String name, String gender, int salary, Address add) {
-		super();
-		this.id = id;
-		this.name = name;
-		this.gender = gender;
-		this.salary = salary;
+	public Employee( AddInterface add) {
 		this.add = add;
 		System.out.println("Employee.Employee(4)");
 	}
